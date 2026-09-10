@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSTANT — Arena Duel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <section id="intro" class="screen">
+      <div class="intro-atmosphere" aria-hidden="true"></div>
+      <div class="intro-content">
+        <p class="brand">INSTANT</p>
+        <h1 class="tagline">One arena. One rival. No second chances.</h1>
+        <p class="lede">Face a computer opponent in a closed combat pit. Survive, or don't.</p>
+
+        <fieldset class="difficulty" id="difficulty-select">
+          <legend>Difficulty</legend>
+          <label class="diff-option">
+            <input type="radio" name="difficulty" value="easy" />
+            <span class="diff-card">
+              <span class="diff-name">Easy</span>
+              <span class="diff-desc">Slower rival, wider misses</span>
+            </span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" name="difficulty" value="normal" checked />
+            <span class="diff-card">
+              <span class="diff-name">Normal</span>
+              <span class="diff-desc">Balanced duel</span>
+            </span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" name="difficulty" value="hard" />
+            <span class="diff-card">
+              <span class="diff-name">Hard</span>
+              <span class="diff-desc">Fast, accurate, relentless</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="cta-row">
+          <button type="button" id="btn-start" class="btn-primary">Enter Arena</button>
+        </div>
+        <ul class="controls" aria-label="Controls">
+          <li><kbd>↑</kbd> Forward</li>
+          <li><kbd>↓</kbd> Back</li>
+          <li><kbd>←</kbd><kbd>→</kbd> Turn</li>
+          <li><kbd>Space</kbd> Fire</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-bar player-bar">
+          <div class="hud-meta">
+            <span class="hud-label">YOU</span>
+            <span id="player-hp-text" class="hud-hp">100</span>
+          </div>
+          <div class="meter"><div id="player-health" class="meter-fill"></div></div>
+        </div>
+
+        <div class="hud-center-top">
+          <div id="hud-timer" class="hud-timer">0:00</div>
+          <div id="hud-difficulty" class="hud-diff-badge">Normal</div>
+        </div>
+
+        <div class="hud-bar enemy-bar">
+          <div class="hud-meta">
+            <span class="hud-label">RIVAL</span>
+            <span id="enemy-hp-text" class="hud-hp">100</span>
+          </div>
+          <div class="meter"><div id="enemy-health" class="meter-fill enemy"></div></div>
+        </div>
+      </div>
+
+      <div class="crosshair" aria-hidden="true">
+        <span class="ch-dot"></span>
+        <span class="ch-arm ch-top"></span>
+        <span class="ch-arm ch-bottom"></span>
+        <span class="ch-arm ch-left"></span>
+        <span class="ch-arm ch-right"></span>
+      </div>
+      <div id="hit-marker" class="hit-marker" aria-hidden="true"></div>
+      <div id="damage-vignette" class="damage-vignette" aria-hidden="true"></div>
+
+      <div class="hud-bottom">
+        <div class="hud-stat">
+          <span class="hud-stat-label">Hits</span>
+          <span id="hud-hits" class="hud-stat-value">0</span>
+        </div>
+        <div class="weapon-panel">
+          <div class="ammo-readout">
+            <span id="ammo-count" class="ammo-count">∞</span>
+            <span class="ammo-sep">/</span>
+            <span class="ammo-reserve">RDY</span>
+          </div>
+          <span id="weapon-status" class="weapon-status">READY</span>
+          <div class="weapon-meter"><div id="weapon-cooldown" class="weapon-fill"></div></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-label">Range</span>
+          <span id="hud-range" class="hud-stat-value">—</span>
+        </div>
+      </div>
+      <p class="hud-hint">Arrow keys move · Space fires</p>
+    </div>
+
+    <section id="result" class="screen hidden">
+      <div class="result-panel">
+        <p class="brand compact">INSTANT</p>
+        <h2 id="result-title">Victory</h2>
+        <p id="result-message">The arena is yours.</p>
+        <ul id="result-stats" class="result-stats" aria-label="Match stats">
+          <li><span>Difficulty</span><strong id="stat-diff">Normal</strong></li>
+          <li><span>Time</span><strong id="stat-time">0:00</strong></li>
+          <li><span>Hits landed</span><strong id="stat-hits">0</strong></li>
+        </ul>
+        <fieldset class="difficulty compact" id="result-difficulty">
+          <legend>Rematch difficulty</legend>
+          <label class="diff-option">
+            <input type="radio" name="result-difficulty" value="easy" />
+            <span class="diff-card"><span class="diff-name">Easy</span></span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" name="result-difficulty" value="normal" checked />
+            <span class="diff-card"><span class="diff-name">Normal</span></span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" name="result-difficulty" value="hard" />
+            <span class="diff-card"><span class="diff-name">Hard</span></span>
+          </label>
+        </fieldset>
+        <div class="result-actions">
+          <button type="button" id="btn-restart" class="btn-primary">Rematch</button>
+          <button type="button" id="btn-menu" class="btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
