@@ -93,12 +93,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0a0c0e);
 scene.fog = new THREE.Fog(0x0a0c0e, 22, 48);
 
-const camera = new THREE.PerspectiveCamera(
-  72,
-  window.innerWidth / window.innerHeight,
-  0.05,
-  80
-);
+const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.05, 80);
 
 const clock = new THREE.Clock();
 
@@ -211,7 +206,7 @@ function createArena() {
         emissive: 0xe8a020,
         emissiveIntensity: 0.55,
         roughness: 0.4,
-      })
+      }),
     );
     trim.position.set(w.x, wallHeight - 0.4, w.z);
     scene.add(trim);
@@ -229,10 +224,7 @@ function createArena() {
     [4, 0],
   ];
   for (const [px, pz] of pillarPositions) {
-    const pillar = new THREE.Mesh(
-      new THREE.BoxGeometry(1.6, 3.2, 1.6),
-      accentMat
-    );
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3.2, 1.6), accentMat);
     pillar.position.set(px, 1.6, pz);
     pillar.castShadow = true;
     pillar.receiveShadow = true;
@@ -360,7 +352,7 @@ function createViewModel() {
       transparent: true,
       opacity: 0,
       depthWrite: false,
-    })
+    }),
   );
   muzzleFlash.position.set(0, 0.01, -0.64);
   muzzleFlash.scale.set(1, 0.6, 1.4);
@@ -377,7 +369,13 @@ function createViewModel() {
   rightHand.add(part(new THREE.SphereGeometry(0.035, 10, 10), skin, 0.01, -0.02, 0.07)); // thumb
   // Fingers
   for (let i = 0; i < 3; i++) {
-    const f = part(new THREE.CapsuleGeometry(0.015, 0.04, 3, 6), glove, -0.02 + i * 0.025, -0.06, 0.02);
+    const f = part(
+      new THREE.CapsuleGeometry(0.015, 0.04, 3, 6),
+      glove,
+      -0.02 + i * 0.025,
+      -0.06,
+      0.02,
+    );
     f.rotation.x = 0.9;
     rightHand.add(f);
   }
@@ -389,7 +387,13 @@ function createViewModel() {
   leftHand.add(part(new THREE.BoxGeometry(0.08, 0.09, 0.11), glove, 0, 0, 0));
   leftHand.add(part(new THREE.SphereGeometry(0.032, 10, 10), skin, -0.02, 0.01, 0.05));
   for (let i = 0; i < 3; i++) {
-    const f = part(new THREE.CapsuleGeometry(0.014, 0.035, 3, 6), glove, -0.025 + i * 0.025, -0.05, -0.01);
+    const f = part(
+      new THREE.CapsuleGeometry(0.014, 0.035, 3, 6),
+      glove,
+      -0.025 + i * 0.025,
+      -0.05,
+      -0.01,
+    );
     f.rotation.x = 0.7;
     leftHand.add(f);
   }
@@ -465,12 +469,12 @@ function updateViewModel(dt, moving) {
   viewModel.gun.position.set(
     viewModel.basePos.x + bobX,
     viewModel.basePos.y + bobY + kickUp,
-    viewModel.basePos.z + swayZ + kickBack
+    viewModel.basePos.z + swayZ + kickBack,
   );
   viewModel.gun.rotation.set(
     viewModel.baseRot.x - kickRot,
     viewModel.baseRot.y,
-    viewModel.baseRot.z + bobX * 0.4
+    viewModel.baseRot.z + bobX * 0.4,
   );
 
   if (viewModel.flashTimer > 0) {
@@ -512,7 +516,12 @@ function createFighter(suitColor, accent, options = {}) {
   const { skinTone = 0xc4a484, hairColor = 0x2a221c, detailed = true } = options;
   const group = new THREE.Group();
 
-  const suit = mat(suitColor, { roughness: 0.48, metalness: 0.28, emissive: accent, emissiveIntensity: 0.12 });
+  const suit = mat(suitColor, {
+    roughness: 0.48,
+    metalness: 0.28,
+    emissive: accent,
+    emissiveIntensity: 0.12,
+  });
   const suitDark = mat(0x1a1e24, { roughness: 0.5, metalness: 0.4 });
   const armor = mat(0x2c343f, { roughness: 0.4, metalness: 0.55 });
   const skin = mat(skinTone, { roughness: 0.72, metalness: 0.02 });
@@ -604,7 +613,13 @@ function createFighter(suitColor, accent, options = {}) {
   head.add(part(new THREE.SphereGeometry(0.14, 12, 10), skin, 0, -0.12, 0.04));
 
   // Hair / undercut helmet hybrid
-  const hairCap = part(new THREE.SphereGeometry(0.23, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), hair, 0, 0.04, -0.02);
+  const hairCap = part(
+    new THREE.SphereGeometry(0.23, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
+    hair,
+    0,
+    0.04,
+    -0.02,
+  );
   hairCap.scale.set(1.02, 1, 1.05);
   head.add(hairCap);
   head.add(part(new THREE.BoxGeometry(0.4, 0.08, 0.36), hair, 0, 0.08, -0.02)); // fringe band
@@ -724,7 +739,7 @@ function spawnBullet(from, yaw, fromPlayer) {
       emissive: fromPlayer ? 0xff6b2c : 0x2ec4b6,
       emissiveIntensity: 1.4,
       roughness: 0.2,
-    })
+    }),
   );
   mesh.position.copy(origin);
   scene.add(mesh);
@@ -800,9 +815,7 @@ function endGame(won) {
   const diff = getDifficulty();
   result.classList.toggle("defeat", !won);
   resultTitle.textContent = won ? "Victory" : "Defeated";
-  resultMessage.textContent = won
-    ? "The arena is yours."
-    : "The rival stands. Try again.";
+  resultMessage.textContent = won ? "The arena is yours." : "The rival stands. Try again.";
   statDiff.textContent = diff.label;
   statTime.textContent = formatTime(matchTime);
   statHits.textContent = String(hitsLanded);
@@ -875,7 +888,7 @@ function resetMatch() {
   hudDifficulty.textContent = diff.label;
   hudTimer.textContent = "0:00";
   hudHits.textContent = "0";
-  hudRange.textContent = "—";
+  hudRange.textContent = "--";
 
   gameOver = false;
   running = true;
@@ -906,11 +919,7 @@ function updatePlayer(dt) {
 
   // Subtle camera bob while moving
   const bob = moving ? Math.sin(viewModel.bobPhase) * 0.035 : 0;
-  camera.position.set(
-    player.mesh.position.x,
-    EYE_HEIGHT + bob,
-    player.mesh.position.z
-  );
+  camera.position.set(player.mesh.position.x, EYE_HEIGHT + bob, player.mesh.position.z);
   camera.rotation.order = "YXZ";
   camera.rotation.y = player.yaw;
   camera.rotation.x = moving ? Math.sin(viewModel.bobPhase * 0.5) * 0.012 : 0;
@@ -931,10 +940,7 @@ function updateEnemy(dt) {
   if (!enemy || !player) return;
   const diff = getDifficulty();
 
-  const toPlayer = new THREE.Vector3().subVectors(
-    player.mesh.position,
-    enemy.mesh.position
-  );
+  const toPlayer = new THREE.Vector3().subVectors(player.mesh.position, enemy.mesh.position);
   const dist = toPlayer.length();
   const desiredYaw = Math.atan2(-toPlayer.x, -toPlayer.z);
 
@@ -950,11 +956,7 @@ function updateEnemy(dt) {
     enemy.stateTimer = 0.6 + Math.random() * 1.2;
   }
 
-  const forward = new THREE.Vector3(
-    -Math.sin(enemy.yaw),
-    0,
-    -Math.cos(enemy.yaw)
-  );
+  const forward = new THREE.Vector3(-Math.sin(enemy.yaw), 0, -Math.cos(enemy.yaw));
   const right = new THREE.Vector3(forward.z, 0, -forward.x);
 
   let mx = 0;
@@ -1017,9 +1019,7 @@ function updateBullets(dt) {
     const dz = b.mesh.position.z - target.mesh.position.z;
     const dy = b.mesh.position.y - EYE_HEIGHT * 0.7;
     if (dx * dx + dz * dz < 0.55 * 0.55 && Math.abs(dy) < 1.2) {
-      const damage = b.fromPlayer
-        ? BULLET_DAMAGE
-        : BULLET_DAMAGE * diff.damageMult;
+      const damage = b.fromPlayer ? BULLET_DAMAGE : BULLET_DAMAGE * diff.damageMult;
       target.health = Math.max(0, target.health - damage);
       updateHealthUI();
 
@@ -1057,7 +1057,7 @@ function animate() {
     camera.position.set(
       Math.sin(t * 0.15) * 10,
       5 + Math.sin(t * 0.2) * 0.4,
-      Math.cos(t * 0.15) * 10
+      Math.cos(t * 0.15) * 10,
     );
     camera.lookAt(0, 1.2, 0);
   }
