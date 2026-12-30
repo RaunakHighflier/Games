@@ -65,7 +65,7 @@ function isCellOccupied(x, y, { ignoreFood = false } = {}) {
 }
 
 function placeFood() {
-  // Use local coords first — assigning to `food` before the check would
+  // Use local coords first: assigning to `food` before the check would
   // always mark the cell as occupied and spin forever.
   let x, y;
   let attempts = 0;
@@ -135,12 +135,7 @@ function tick() {
   };
 
   // Wall collision
-  if (
-    newHead.x < 0 ||
-    newHead.x >= TILE_COUNT ||
-    newHead.y < 0 ||
-    newHead.y >= TILE_COUNT
-  ) {
+  if (newHead.x < 0 || newHead.x >= TILE_COUNT || newHead.y < 0 || newHead.y >= TILE_COUNT) {
     endGame();
     return;
   }
@@ -151,7 +146,7 @@ function tick() {
     return;
   }
 
-  // Bomb collision — these are the "sudden bombs" you must dodge
+  // Bomb collision: these are the "sudden bombs" you must dodge
   if (bombs.some((bomb) => bomb.x === newHead.x && bomb.y === newHead.y)) {
     endGame("Boom! You hit a bomb.");
     return;
